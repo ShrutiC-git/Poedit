@@ -23,7 +23,7 @@
     - [Issue 4: Incorrect or missing placeholders](#issue-4-incorrect-or-missing-placeholders)
     - [Issue 5: Plugin/theme is not localization-ready](#issue-5-plugintheme-is-not-localization-ready)
 
----
+***
 
 ## **Overview**
 Your WordPress plugins and themes may include text that users interact with. Buttons, form labels, navigation menus, settings, and block-editor UI are some examples. Beyond translating your site’s content, you may also want to make these interface elements translatable so users can experience your plugin or theme fully in their own language.
@@ -32,7 +32,7 @@ Poedit Pro enables you to easily translate your WordPress plugins and themes. It
 
 In this how-to guide, we'll go through how you can translate your WordPress plugins and themes with Poedit Pro.
 
----
+***
 
 ## **How Poedit translates Wordpress plugins and themes**
 
@@ -51,36 +51,37 @@ Before we begin the guide, we will take a brief look at how Poedit handles trans
    
    These files are either uploaded automatically (when using SFTP) or saved locally inside the `languages/` folder of your plugin or theme.
 
----
+***
 
 ## **Prerequisites**
 A few essentials to check before you start working with your WordPress plugin or theme in Poedit Pro.
 
-- **Poedit installed** with **Poedit Pro license**.
-  > **NOTE:**
-  > 
-  > You can use the free version of Poedit to translate WordPress plugins and themes stored locally on your computer, especially if they only use PHP translation functions.  
+1. **Poedit installed** with **Poedit Pro license**.
+> [!NOTE]
+> You can use the free version of Poedit to translate WordPress plugins and themes stored locally on your computer, especially if they only use PHP translation functions.  
+>
+> However, Poedit Pro is required for several WordPress-specific features:  
+> - Connecting to a WordPress site over SFTP. 
+> - Generating Gutenberg/JavaScript JSON translation files.  
+> - Reading `block.json` metadata.
+>
+> If your plugin or theme includes block editor components or JavaScript-based strings, or if you want Poedit to upload translations directly to your site, Poedit Pro will be necessary. Please visit [here](https://poedit.net/wordpress) to read about Poedit Pro for WordPress.
 
-  > However, Poedit Pro is required for several WordPress-specific features:  
-  > - Connecting to a WordPress site over SFTP. 
-  > - Generating Gutenberg/JavaScript JSON translation files.  
-  > - Reading `block.json` metadata.
+2. **A localization-ready plugin or theme**
+> [!NOTE]
+> The project must use WordPress translation functions (such as `__()` in PHP or `@wordpress/i18n` in JavaScript); Poedit can only extract text that has been prepared for translation.  
+>
+> You can load the project into Poedit either by connecting to your WordPress site over SFTP or by opening the plugin/theme folder stored locally.
 
-  > If your plugin or theme includes block editor components or JavaScript-based strings, or if you want Poedit to upload translations directly to your site, Poedit Pro will be necessary. Please visit [here](https://poedit.net/wordpress) to read about Poedit Pro for WordPress.
+3. **FTP Credentials** (optional)
+> [!NOTE]
+> Required only if you want Poedit to connect directly to your WordPress site. You'll need: 
+> - Hostname/Server
+> - Username
+> - Password
+> - Port (usually 22 for SFTP)
 
-- **A localization-ready plugin or theme**  
-  > The project must use WordPress translation functions (such as `__()` in PHP or `@wordpress/i18n` in JavaScript); Poedit can only extract text that has been prepared for translation.  
-  >
-  > You can load the project into Poedit either by connecting to your WordPress site over SFTP or by opening the plugin/theme folder stored locally.
-
-- **FTP Credentials** (optional)
-  > Required only if you want Poedit to connect directly to your WordPress site. You'll need: 
-  - Hostname/Server
-  - Username
-  - Password
-  - Port (usually 22 for SFTP)
-
----
+***
 
 ## **Begin Translating**
 
@@ -91,6 +92,8 @@ Follow the steps to translate your WordPress plugins and themes with Poedit Pro.
 2. From the main screen, select `Translate WordPress theme or plugin`. 
     ![Selecting Translate WordPress theme or plugin on Poedit](images/select_wordpress.png)
 
+---
+
 ### **Step 2: Connect to your plugin/theme through SFTP or locally**
 There are 2 ways to connect your plugin/theme to Poedit:
 
@@ -99,10 +102,14 @@ There are 2 ways to connect your plugin/theme to Poedit:
 
 You can choose either way that matches your setup.
 
-> **NOTE:** To prevent translation conflicts, WordPress isolates translations per plugin using text domains so translations cannot be shared or reused. Therefore, you must translate each plugin or theme separately.
+> [!NOTE]
+> To prevent translation conflicts, WordPress isolates translations per plugin using text domains so translations cannot be shared or reused. Therefore, you must translate each plugin or theme separately.
+
+---
 
 #### Connect to WordPress server via SFTP
-> **TIP:** Use this if your plugin or theme is already installed on a WordPress site.
+> [!TIP]
+> Use this if your plugin or theme is already installed on a WordPress site.
 
 - Switch to the `Connect to server` tab in Poedit.
 - Choose your desired protocol. Available options are `FTP with SSL`, `FTP (Insecure)`, `SFTP`.
@@ -111,10 +118,13 @@ You can choose either way that matches your setup.
 - After Poedit connects to WordPress, it will show you a dropdown of all plugins and themes installed on your site. From the dropdown, select the one you want to translate. 
 - From the `Language` dropdown, choose the language you want to create translations for.
 
-![Connect to Server Workflow](images/connect_to_server.png)
+  ![Connect to Server Workflow](images/connect_to_server.png)
+
+---
 
 #### Work with a local plugin/theme
-> **TIP:** Use this if your plugin or theme is on your computer (e.g., a downloaded ZIP, a development copy, or a Git repo).
+> [!TIP]
+> Use this if your plugin or theme is on your computer (e.g., a downloaded ZIP, a development copy, or a Git repo).
 
 - Switch to the `On this computer` tab in Poedit.
 - Click `Choose folder...` and select your local plugin/theme.  
@@ -125,14 +135,17 @@ You can choose either way that matches your setup.
   - `Create a POT`    
     Use this if your theme or plugin doesn’t have a template yet. Poedit will scan the code and generate a template `.pot` file. This template can then be used to create translations in any language.
 
-![On This Computer Workflow](images/on_this_computer.png)
+  ![On This Computer Workflow](images/on_this_computer.png)
 
+> [!TIP]
 > **Choosing between `Create a new translation` and `Create a POT`**
 >
-| Option | Use When |
-|--------|----------|
-| **Create a new translation** | A `.pot` file already exists OR Poedit can extract strings directly. |
-| **Create a POT** | No template exists and you want Poedit to generate one. |
+> | Option | Use When |
+> |--------|----------|
+> | **Create a new translation** | A `.pot` file already exists OR Poedit can extract strings directly. |
+> | **Create a POT** | No template exists and you want Poedit to generate one. |
+
+---
 
 ### **Step 2.5: Let Poedit find all translatable strings**
 Once you select how you want Poedit to connect to your plugin/theme, Poedit Pro automatically scans the project for all text that WordPress has marked for translation. This includes:
@@ -142,9 +155,12 @@ Once you select how you want Poedit to connect to your plugin/theme, Poedit Pro 
 - Block metadata in `block.json` files
 - Any existing `.po` or `.pot` templates
   
-> **NOTE:** Poedit can also work with translation formats beyond WordPress’ standard files. It can import formats such as `.resx`(Microsoft .NET), `.qt`, and `.xliff` files. You can check examples [here](https://github.com/vslavik/poedit/tree/master/tests).
+> [!NOTE]
+> Poedit can also work with translation formats beyond WordPress’ standard files. It can import formats such as `.resx`(Microsoft .NET), `.qt`, and `.xliff` files. You can check examples [here](https://github.com/vslavik/poedit/tree/master/tests).
 
 Poedit will then present a list of all translatable strings.
+
+---
 
 ### **Step 3: Add the translations**
 Click any source string in the list to begin translating it. You can type your translation manually in the `Translation` box or alternatively, you can use the following Poedit Pro’s tools to speed things up:
@@ -164,9 +180,11 @@ Similarly, Poedit may also mark the generated translations as `Needs Work`. You 
 
 ![Needs Work](images/pre-translate-needs-work.png)
 
+---
+
 ### **Step 4: Validate your translations for deployment**
 
-Once your translations are drafted, click **Validate** to let Poedit run a series of checks that ensure they are correct and safe to use in WordPress. Any issues are flagged so you can edit them immediately.
+Once your translations are drafted, click `Validate` to let Poedit run a series of checks that ensure they are correct and safe to use in WordPress. Any issues are flagged so you can edit them immediately.
 
 ![Applying Validation](images/validation_issue.png)
 
@@ -194,13 +212,15 @@ These checks help catch errors early and ensure your final translations are reli
 
 ![Validation successful](images/validation_complete.png)
 
+---
+
 ### **Step 5: Saving and applying translations**
 Once you have finished translating and validating the translations, depending on the workflow you chose in [Step 2](#step-2-connect-to-your-plugintheme-through-sftp-or-locally), Poedit can either apply the translations directly to your WordPress site, or save the translation files locally inside your plugin/theme's `languages/` folder.
 
 #### Apply translations to the WordPress site
 If you connected Poedit Pro to your WordPress site via SFTP:
 
-1. Click **Upload** or **Save** in Poedit. Either option will save the translation files on your WordPress server.
+1. Click `Upload` or `Save` in Poedit. Either option will save the translation files on your WordPress server.
    ![upload to server](images/save_on_server.png)
 2. Poedit will automatically:
    - generate the `.po` and `.mo` files. [Here](https://github.com/vslavik/poedit/blob/master/locales/fr.po) is an example `.po` file generated for a French translation. 
@@ -221,16 +241,15 @@ If you worked with a local plugin or theme, Poedit saves the translation files (
 
 To save your translations, go to `File` and select `Save`.
 
-> **NOTE:**
-> 
-1. Poedit will name the files using WordPress conventions in the format `<textdomain>-<locale>.<ext>`. Below is an example of Poedit's naming convention for translations in Hindi-India.
-  ```
-  woocommerce-hi_IN.po
-  woocommerce-hi_IN.mo
-  woocommerce-hi_IN-<hash>.json
-  ```
-2. By default, Poedit saves all translation files into your project’s `languages/` folder.
-
+> [!NOTE]
+> 1. Poedit will name the files using WordPress conventions in the format `<textdomain>-<locale>.<ext>`. Below is an example of Poedit's naming convention for translations in Hindi-India.
+>    ```
+>    woocommerce-hi_IN.po
+>    woocommerce-hi_IN.mo
+>    woocommerce-hi_IN-<hash>.json
+>    ```
+> 2. By default, Poedit saves all translation files into your project’s `languages/` folder.
+>
 > If the name or location doesn’t match WordPress conventions, WordPress will not load the translation, even if the file is valid.
 
 You can then upload these files manually to your WordPress site or bundle them with your plugin/theme for distribution.
@@ -247,9 +266,10 @@ To verify:
 - **Ensure the site language matches your translation**  
   Go to **Settings → General → Site Language** and select the language you translated into (e.g., Hindi, French).
 
-We are at the end of this guide. By following these steps, you will be able to translate any internationalization-ready WordPress plugin or theme seamlessly using Poedit Pro.
+> [!IMPORTANT]
+> We are at the end of this guide. By following these steps, you will be able to translate any internationalization-ready WordPress plugin or theme seamlessly using Poedit Pro.
 
----
+***
 
 ## **Troubleshooting**
 
