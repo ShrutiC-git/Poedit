@@ -44,6 +44,7 @@ Before we begin the guide, we will take a brief look at how Poedit handles trans
    - Gutenberg JavaScript strings using `@wordpress/i18n`  
    - Text defined in `block.json` (block titles, descriptions, labels)
 3. Poedit lists every translatable string for you to translate. 
+   > [!TIP]
    > You may utilize Poedit Pro's `Suggestions` and `Pre-translation` for easier and quicker translation.
 4. Upon saving, Poedit generates the files WordPress needs:
    - `.po` and `.mo` for PHP-based strings 
